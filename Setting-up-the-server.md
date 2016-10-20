@@ -32,37 +32,37 @@ We will tell it to start 3 worker processes (adjust this as necessary). We will 
 Finally, we'll add an [Install] section. This will tell systemd what to link this service to if we enable it to start at boot. We want this service to start when the regular multi-user system is up and running. With that, our systemd service file is complete. Save and close it now. “  
 
 The file should look something like:
-[Unit]
-Description=Gunicorn instance to serve myproject
-After=network.target  
+    [Unit]
+    Description=Gunicorn instance to serve myproject
+    After=network.target  
 
-[Service]
-User=root
-Group=www-data
-WorkingDirectory=/var/www/html/SWEGods
-Environment="PATH=/var/www/html/SWEGods/venv/bin"
-ExecStart=/var/www/html/SWEGods/venv/bin/gunicorn --workers 3 --bind unix:myproject.sock -m 007 wsgi:app  
+    [Service]
+    User=root
+    Group=www-data
+    WorkingDirectory=/var/www/html/SWEGods
+    Environment="PATH=/var/www/html/SWEGods/venv/bin"
+    ExecStart=/var/www/html/SWEGods/venv/bin/gunicorn --workers 3 --bind unix:myproject.sock -m 007 wsgi:app  
 
-[Install]
-WantedBy=multi-user.target  
+    [Install]
+    WantedBy=multi-user.target  
 
 To start the Gunicorn service, type these two commands on the command line.  
 
-sudo systemctl start myproject
-sudo systemctl enable myproject  
+    sudo systemctl start myproject
+    sudo systemctl enable myproject  
 
 Now we need to make Nginx communicate with Gunicorn whenever there are certain requests in the project directory. We first need to create a Nginx configuration file in the /etc/nginx/sites-available/ folder. On a side note, there is a default file in this folder that will be ran instead of your configuration file. To not let this happen, simply remove the default file, and your own file will be ran instead. I called the configuration file “myproject” and inside of it we want to tell Nginx to listen to port 80. The requests will also be used for our domain so we need to put the IP address of it in there as well. Now there needs to be a location block that will point to the folder where all the requests will be handled.
 The file should look like this:  
 
-server {
-    listen 80;
-    server_name 162.243.101.214;  
+    server {
+        listen 80;
+        server_name 162.243.101.214;  
 
-    location / {
-        include proxy_params;
-        proxy_pass http://unix:/var/www/html/SWEGods/myproject.sock;
-    }
-}  
+        location / {
+            include proxy_params;
+            proxy_pass http://unix:/var/www/html/SWEGods/myproject.sock;
+        }
+    }  
 
 Afterwards, we need to link the configuration file to a file in /etc/nginx/sites-enabled. To link files, just type sudo ln -s /etc/nginx/sites-available/myproject /etc/nginx/sites-enabled, so that any changes made in the sites-available folder, will be reflected in the sites-enabled folder. To check for syntax errors in the configuration file, type sudo nginx -t. To restart the Nginx process, type “sudo systemctl restart nginx” and to allow access to the Nginx server, type “sudo ufw allow 'Nginx Full’”. The website should now be live with Flask and Gunicorn running on the server!  
 
