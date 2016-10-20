@@ -12,6 +12,7 @@ Hello, I go by Shuu. I am a senior graduating a semester early. I have experienc
 I am a fifth year computer science major at the University of Texas. I entered the computer science field about two and a half years ago so I have been taking a bigger course load every semester on CS courses than most CS students I believe. However because of this work load, I have been very focused on the field and learning about languages and computer science related information has been a fun ride. I will be graduation in the Spring of May 2017.
 
 ### Ben Lin  
+Hi! I'm Ben "Linguini" Lin, I'm from Houston, and I use they/them pronouns. I'm a 4th year CS major who hasn't really decided what area of CS they're interested in. I've interned at Google twice and am currently looking to take a full-time job in Austin. I have way too many video games, love Steven Universe, read some webcomics, enjoy board games, and like having thoughtful conversations.
 
 ### Vinh Nguyen
 I'm a Computer Science major at The University of Texas at Austin. I graduate in December 2016. My favorite programming languages are Java and Swift, and I'm concentrating in Big Data Programming.
