@@ -8,18 +8,19 @@ Afterwards, we had to find a server to host our domain. We decided to use Digita
 From there, we had to install a web server software to handle browser requests from users. We had the option of choosing nginx or apache, and after a small amount of research, nginx sounds like the better option because it consumes less RAM, uses a better caching method, and serves pages better. There was also a DigitalOcean documentation that assisted us on setting up Flask for our server through nginx, which I will go into later. To install nginx, I had to run the command line, “sudo apt-get install python3-pip python3-dev nginx”. After nginx is installed, there is a nginx.conf file in /etc/nginx that lets you point to a folder that will hold the first webpage that is called when the domain is entered in a browser. After setting up a basic “HelloWorld” html file inside /var/www/html (the folder that nginx points to), our first live website was uploaded onto the world wide web.  
 
 # Installing the web framework 
-The documentation for this step is here (https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-gunicorn-and-nginx-on-ubuntu-16-04). 
+The documentation for this step is here (https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-gunicorn-and-nginx-on-ubuntu-16-04).  
+
 The problem however was that our website has to use Flask. Flask is a web framework that provides tools, libraries, and technologies that allow you to build a web application (http://pymbook.readthedocs.io/en/latest/flask.html). Essentially, web frameworks help developers work on less overhead, meaning there is less coding involved with HTTP methods, and Flask will handle browser requests from our server much more efficiently than if we had to handle it ourselves. There is some setup before we could run Flask on our server. First, I had to install a virtual environment, so that the Flask application could be isolated from other python files. To install a virtual environment, first install virtualenv on the command line by using “sudo pip3 install virtualenv”. The keyword pip3 just means that the package that is being installed is written in python, pip3 meaning it is for Python 3. Now we can create a folder in which our virtual environment will be contained in using the command line “virtualenv venv”, which creates a folder with a copy of Python and pip into the directory venv. The folder can be placed anywhere but you must remember the location for later purposes. To activate the virtual environment, the command line “source venv/bin/activate” must be entered, which will immediately prompt you that you are in a virtual environment by having a (venv)user@host:~/myproject$ update on the terminal. Now we can install Flask and Gunicorn in our virtual environment. Gunicorn (which stands for Green Unicorn) is a Python WSGI HTTP Server for UNIX systems. Gunicorn also handles HTTP requests alongside Flask, but handles more specific requests that is given to it whenever Nginx needs a certain HTTP request to be handled. While inside the virtual environment, Gunicorn and Flask can be installed with the common line “pip install gunicorn flask”. Afterwards we can create a Flask application using python. In this example, the flask program will I called myproject.py.  
 
-from flask import Flask
-app = Flask(__name__)  
+    from flask import Flask
+    app = Flask(__name__)  
 
-@app.route("/")
-def hello():
-    return "<h1 style='color:blue'>Hello There!</h1>"  
+    @app.route("/")
+    def hello():
+        return "<h1 style='color:blue'>Hello There!</h1>"  
 
-if __name__ == "__main__":
-    app.run(host=‘0.0.0.0')  
+    if __name__ == "__main__":
+        app.run(host=‘0.0.0.0')  
 
 It basically handles a request when the domain is accessed. While in the virtual environment, we can test if the Flask application is working by typing python myproject.py. This should now be hosted on the website in port 5000, so going to yourdomain:5000, will show the live Flask application. Now we want Gunicorn to interact with the application. To do so, we must create an WSGI (web server gateway interface) file, which is the standard protocol between a web server and a web application. We will import the instance from Flask and run it through the wsgi.py file. To test that Gunicorn is handling the request, run “gunicorn --bind 0.0.0.0:5000 wsgi:app”, which binds Gunicorn to that port, and see if the website is still live. To leave the virtual environment, just type “deactivate” on the terminal. 
 Now we need to create a systemd unit file that will allow the operating system to start the Flask and Gunicorn processes whenever the server is online. We do this by going into the /etc/systemd/system/ directory and creating a .service file. In this case I named it myproject.service.
