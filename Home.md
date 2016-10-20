@@ -14,5 +14,5 @@ I am a fifth year computer science major at the University of Texas. I entered t
 ### Ben Lin  
 
 ### Vinh Nguyen
-
+I'm a Computer Science major at The University of Texas at Austin. I graduate in December 2016. My favorite programming languages are Java and Swift, and I'm concentrating in Big Data Programming.
 
