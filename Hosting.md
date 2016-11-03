@@ -68,3 +68,13 @@ Afterwards, we need to link the configuration file to a file in /etc/nginx/sites
 
 # Integrating Git
 I added the ssh key of the server onto my GitHub settings so that I could pull the GitHub folder from the server. Afterwards I just pointed the .service file to the GitHub folder and created a Flask application inside of the GitHub folder so that the application could be ran from there. For now, to pull from Git, I manually ssh into the server and pull from there.  
+
+# Installing PostgresSQL Database
+First install postgres by running the command
+    sudo apt-get install postgresql  
+Then change the password to add more security.
+    sudo passwd postgres
+To now open up the postgres prompt, use:
+    su - postgres
+From the postgres prompt, you can create a new data base simply by typing:
+    CREATE DATABASE databasename;
