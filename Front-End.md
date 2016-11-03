@@ -128,4 +128,29 @@ The 'root' element seen in getElementById() is the the name of an id set in an h
 The html element observed in root.js would then be rendered inside the the div element containing id='root' in the index.html file.  
 
 If you are going the route of using npm and a bundler,such as bower or webpack, you will need to install babel-preset-react and babel-preset-es2015 and enable them in the .babelrc file.
+
+
+Side note about jsx or js:
+
+If you are going to use a class inside any of the html elements inside a js or jsx file, class will have to be replaced with className.  Otherwise the styling will not be applied to that element.  This becomes very important when trying to add Bootstrap styling to your html elements.  For example:
+
+Change:
+
+     <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+
+To:
+
+     <nav className="navbar navbar-inverse navbar-fixed-top" role="navigation">
+
+If you are also attempting to add inline styling using the style attribute, this will have to be done in a very specific format for the styling to be applied when rendered. Style attribute should be applied as seen below.
+
+    style={{marginTop: 50 + 'px'}}
+
+
+### React Bootstrap Table
+
+
+
+
+
       
