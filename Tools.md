@@ -258,4 +258,20 @@ The DeviantArt RSS search returns a Media XML file which is parsed using Beautif
 
 ##Embedding-Media Services
 
-We will be using DeviantArt's [oEmbed](https://www.deviantart.com/developers/oembed) service to embed pictures from DeviantArt into our website. We used Deviant art's RESTful API to grab the URL's of the images.
+We will be using DeviantArt's [oEmbed](https://www.deviantart.com/developers/oembed) service to embed pictures from DeviantArt into our website. We used Deviant art's RESTful API to grab the URL's of the images. The data that came out was similar to this.
+
+    {
+      "version": "1.0",
+      "type": "photo",
+      "title": "Cope",
+      "url": "http://fc04.deviantart.net/fs50/f/2009/336/4/7/Cope_by_pachunka.jpg",
+      "author_name": "pachunka",
+      "author_url": "http://pachunka.deviantart.com",
+      "provider_name": "DeviantArt",
+      "provider_url": "http://www.deviantart.com",
+      "thumbnail_url": "http://th03.deviantart.net/fs50/300W/f/2009/336/4/7/Cope_by_pachunka.jpg",
+      "thumbnail_width": 300,
+      "thumbnail_height": 450,
+      "width": 448,
+      "height": 672
+    }
