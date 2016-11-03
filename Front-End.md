@@ -99,7 +99,8 @@ https://facebook.github.io/react/
 We are using React to design our interactive UI portion of our website.  Our website is using React to to display a standard Navigation bar across all pages and an interactive Table that displays attribute data for all four pillars of our project.  
 
 React can be installed with npm.
-    npm install --save react react-dom
+
+     npm install --save react react-dom
 
 
 
