@@ -1,4 +1,4 @@
-[oEmbed](https://www.deviantart.com/developers/oembed)##Front-End
+##Front-End
 
 ### Bootstrap
 
@@ -248,4 +248,4 @@ The paths in app.config are created using os.path utils as within this group, th
 
 ##Embedding-Media Services
 
-We will be using DeviantArt's oEmbed service to embed pictures from DeviantArt into our website.
+We will be using DeviantArt's [oEmbed](https://www.deviantart.com/developers/oembed) service to embed pictures from DeviantArt into our website.
