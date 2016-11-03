@@ -144,10 +144,50 @@ To:
 
 If you are also attempting to add inline styling using the style attribute, this will have to be done in a very specific format for the styling to be applied when rendered. Style attribute should be applied as seen below.
 
-    style={{marginTop: 50 + 'px'}}
+     <div style={{marginTop: 50 + 'px'}}
 
 
 ### React Bootstrap Table
+
+http://allenfang.github.io/react-bootstrap-table/index.html
+
+To display our pillars data we used the a Bootstrap table developed using React.  The table has the ability to sort, filter, and search for data within the table. It also comes with the ability to paginate the data as well.  It's fairly easy to implement.  The only down side is that it is difficult to link items in the table to other pages.
+
+The UMD build is available at:
+
+    <script src="https://npmcdn.com/react-bootstrap-table/dist/react-bootstrap-table.js"></script>
+
+or it can also be installed using npm:
+
+    npm install react-bootstrap-table --save
+
+It is rendered like any other React component using React.render()
+
+    var products = [{
+      id: 1,
+      name: "Item name 1",
+      price: 100
+      },{
+      id: 2,
+      name: "Item name 2",
+      price: 100
+    };
+
+    function priceFormatter(cell, row){
+      return '<i class="glyphicon glyphicon-usd"></i> ' + cell;
+    }
+
+    React.render(
+      <BootstrapTable data={products} striped={true} hover={true}>
+          <TableHeaderColumn dataField="id" isKey={true} dataAlign="center" dataSort={true}>Product    ID</TableHeaderColumn>
+          <TableHeaderColumn dataField="name" dataSort={true}>Product Name</TableHeaderColumn>
+          <TableHeaderColumn dataField="price" dataFormat={priceFormatter}>Product Price</TableHeaderColumn>
+      </BootstrapTable>,
+      document.getElementById("app")
+    );
+
+
+
 
 
 
