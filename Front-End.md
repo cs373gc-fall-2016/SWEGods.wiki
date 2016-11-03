@@ -107,3 +107,4 @@ If you are using a CDN react and react-dom can be installed by the distribution 
     <script src="https://unpkg.com/react@15/dist/react.js"></script>
     <script src="https://unpkg.com/react-dom@15/dist/react-dom.js"></script>
 
+In order to write react components you will need to use ES6 and JSX in your JavaScript files used to render a component.  These will need to be compiled into ES5 so that they can be displayed in browser.  Babel is recommended to be used as the compiler to ES6 to ES5.  Babel can be installed using npm.  for our purpose we have decided to just download the standalone version of babel and src it in our DOM.  
