@@ -1,4 +1,4 @@
-##Front-End
+[oEmbed](https://www.deviantart.com/developers/oembed)##Front-End
 
 ### Bootstrap
 
@@ -215,9 +215,9 @@ Currently the code has the following routes:
 * /gods/<string:god>
 
      Takes an argument "god" and serves the html file with that name from the gods folder as specified in app.config['STATIC_GODS_FOLDER']. While file names are generally not case sensitive, and some of the files may have uppercase letters in their names, in the DB, names will be in lowercase, so when using the "god" argument, it is always converted to lowercase to promote this standard in later iterations. The argument "god" is taken in as a string, rather than path, as to avoid having any unintended directories being accessed. Will return a 404 if there is no file with the name specified.
-* /heros/<string:hero>
+* /heroes/<string:hero>
 
-     Takes an argument "hero" and serves the html file with that name from the heros folder as specified in app.config['STATIC_HEROS_FOLDER']. While file names are generally not case sensitive, and some of the files may have uppercase letters in their names, in the DB, names will be in lowercase, so when using the "hero" argument, it is always converted to lowercase to promote this standard in later iterations. The argument "hero" is taken in as a string, rather than path, as to avoid having any unintended directories being accessed. Will return a 404 if there is no file with the name specified.
+     Takes an argument "hero" and serves the html file with that name from the heroes folder as specified in app.config['STATIC_HEROS_FOLDER']. While file names are generally not case sensitive, and some of the files may have uppercase letters in their names, in the DB, names will be in lowercase, so when using the "hero" argument, it is always converted to lowercase to promote this standard in later iterations. The argument "hero" is taken in as a string, rather than path, as to avoid having any unintended directories being accessed. Will return a 404 if there is no file with the name specified.
 * /creatures/<string:creature>
 
      Takes an argument "creature" and serves the html file with that name from the creatures folder as specified in app.config['STATIC_CREATURES_FOLDER']. While file names are generally not case sensitive, and some of the files may have uppercase letters in their names, in the DB, names will be in lowercase, so when using the "creature" argument, it is always converted to lowercase to promote this standard in later iterations. The argument "creature" is taken in as a string, rather than path, as to avoid having any unintended directories being accessed. Will return a 404 if there is no file with the name specified.
