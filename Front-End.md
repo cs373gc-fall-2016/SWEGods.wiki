@@ -186,7 +186,7 @@ It is rendered like any other React component using React.render()
       document.getElementById("app")
     );
 
-
+The columns in the Table are being populated by the elements found inside the products based on the dataField value of the Table column that pairs to the key value pair of a products object.
 
 
 
