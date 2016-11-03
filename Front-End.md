@@ -110,3 +110,22 @@ If you are using a CDN react and react-dom can be installed by the distribution 
 In order to write react components you will need to use ES6 and JSX in your JavaScript files used to render a component.  These will need to be compiled into ES5 so that they can be displayed in browser.  Babel is recommended to be used as the compiler to ES6 to ES5.  Babel can be installed using npm.  For our purpose we have decided to just download the standalone version of babel and src it in our DOM. 
 
     <script src="/static/js/babel-browser.min.js"></script> 
+
+The simplest way that a React component can be rendered is by using ReactDOM.render().  Lets say this code is found in a root.js file.
+
+    ReactDOM.render(
+      <h1>Hello, world!</h1>,
+      document.getElementById('root')
+    );
+
+The 'root' element seen in getElementById() is the the name of an id set in an html element, such as div.  This id would be set in a html file and the js or jsx file containg the above code would be sourced in using to that html page.  The code below would be in a index.html file.
+
+    <body>
+        <div id="root"></div>
+        <script type="text/babel" src="/static/js/.js"></script>
+    </body>
+
+The html element observed in root.js would then be rendered inside the the div element containing id='root' in the index.html file.  
+
+If you are going the route of using npm and a bundler,such as bower or webpack, you will need to install babel-preset-react and babel-preset-es2015 and enable them in the .babelrc file.
+      
