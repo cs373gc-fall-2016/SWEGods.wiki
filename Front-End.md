@@ -102,5 +102,8 @@ React can be installed with npm.
 
      npm install --save react react-dom
 
+If you are using a CDN react and react-dom can be installed by the distribution folder below.
 
+    <script src="https://unpkg.com/react@15/dist/react.js"></script>
+    <script src="https://unpkg.com/react-dom@15/dist/react-dom.js"></script>
 
