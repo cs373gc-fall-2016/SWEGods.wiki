@@ -246,6 +246,16 @@ accessing any other folder within static or if a file does not exist it will ret
 
 The paths in app.config are created using os.path utils as within this group, there are a few of us who use windows computers and by using os.path we guarantee that paths will work betweens users.
 
+##Data-Scraping
+
+In order to scrape the data, we used HTTrack to download a local copy of Theoi.com which is our main source for content.
+
+Using this local copy we used a python library BeautifulSoup with lxml parser to scrape data from the metadata in the pages and various tables with relevant information. This data is then pickled and later inserted into the database after some manual filtering.
+
+On top of that we used urllib.request in order to pull data from DeviantArt's API by first searching using their RSS search, pulling the most popular deviation for that character, and then getting the display JSON information from their OEmbed API.
+
+The DeviantArt RSS search returns a Media XML file which is parsed using BeautifulSoup and lxml-xml. the JSON is stored as a raw string, however as PostgreSql does allow JSON and JSONb column formats this is subject to change.
+
 ##Embedding-Media Services
 
 We will be using DeviantArt's [oEmbed](https://www.deviantart.com/developers/oembed) service to embed pictures from DeviantArt into our website.
