@@ -71,10 +71,16 @@ I added the ssh key of the server onto my GitHub settings so that I could pull t
 
 # Installing PostgresSQL Database
 First install postgres by running the command
+
     sudo apt-get install postgresql  
+
 Then change the password to add more security.
+
     sudo passwd postgres
 To now open up the postgres prompt, use:
+
     su - postgres
+
 From the postgres prompt, you can create a new data base simply by typing:
+
     CREATE DATABASE databasename;
