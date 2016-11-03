@@ -245,3 +245,7 @@ Currently the code has the following routes:
 accessing any other folder within static or if a file does not exist it will return a 404 error.
 
 The paths in app.config are created using os.path utils as within this group, there are a few of us who use windows computers and by using os.path we guarantee that paths will work betweens users.
+
+##Embedding-Media Services
+
+We will be using DeviantArt's oEmbed service to embed pictures from DeviantArt into our website.
