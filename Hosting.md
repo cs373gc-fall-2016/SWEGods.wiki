@@ -86,3 +86,26 @@ From the postgres prompt, you can create a new data base simply by typing:
     CREATE DATABASE databasename;
 
 Now we want to make the database useful by have data in it. The database name that we created is 'greekmyths'. We added the models as our table. To create a table we first have to log into postgres by typing psql in the command line.
+
+    psql
+
+Now we login to the database.
+
+    \c databasename
+
+To show a list of tables, you can type in \dt
+
+    \dt
+
+Since there are no tables, you can make one. An example table would be like this.
+
+    create table tablename(
+      ATTRIBUTE1    TEXT      NOT NULL,
+      ATTRIBUTE2    INT               , 
+      ATTRIBUTE3    TEXT      NOT NULL,
+    );
+
+This creates a table with three attributes. The attributes can be of data type text, int, date, and much more. To find out more about data types in postgres, read [here](https://www.postgresql.org/docs/9.4/static/datatype.html). Since we had to scrap our own data, we had to manually populate our data in the database. For example, we set our data formatted like ATTRIBUTE1|ATTRIBUTE2|ATTRIBUTE3 in a text file. Postgres has a magical function called COPY, that will transfer the data from the text file over into the database in one line. 
+
+    COPY tablename FROM 'file' using delimiter '|'
+
