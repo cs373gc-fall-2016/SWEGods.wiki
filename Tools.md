@@ -275,3 +275,10 @@ We will be using DeviantArt's [oEmbed](https://www.deviantart.com/developers/oem
       "width": 448,
       "height": 672
     }
+
+##RESTful API
+
+An API is essential rules and tools that are used to build software. To document the API, we used apiary.io, which is saved on our Github. The apiary document displays how to grab information from the server and shows you how it would be displayed back if you GET data. We had to scrap all of our data so our API is not very extensive and it only grabs lists of all the models, or a name specific to a model. To access the API, we made it so that the extension greekmythology.me/api/{modelname} would return all the models and greekmythology.me/api/{modelname}/{specificname} to grab a certain object by name.
+
+    greekmythology.me/api/{modelname}
+    greekmythology.me/api/{modelname}/{specificname}
