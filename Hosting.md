@@ -84,3 +84,5 @@ To now open up the postgres prompt, use:
 From the postgres prompt, you can create a new data base simply by typing:
 
     CREATE DATABASE databasename;
+
+Now we want to make the database useful by have data in it. The database name that we created is 'greekmyths'. We added the models as our table. To create a table we first have to log into postgres by typing psql in the command line.
