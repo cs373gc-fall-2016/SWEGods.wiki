@@ -109,3 +109,36 @@ This creates a table with three attributes. The attributes can be of data type t
 
     COPY tablename FROM 'file' using delimiter '|'
 
+Now in a python file, as long as the module psycopg2 is imported to the file, we can connect to the database. An example connection would be.
+ 
+    import psycopg2
+    import sys
+    import pprint
+
+    def main():
+            conn_string = "host='localhost' dbname='dbname' user='user' password='password'"
+            # print the connection string we will use to connect
+            print "Connecting to database\n ->%s" % (conn_string)
+
+            # get a connection, if a connect cannot be made an exception will be raised here
+            conn = psycopg2.connect(conn_string)
+
+            # conn.cursor will return a cursor object, you can use this cursor to perform queries
+            cursor = conn.cursor()
+
+            # execute our Query
+            cursor.execute("SELECT * FROM gods.attributes")
+
+            # retrieve the records from the database
+            records = cursor.fetchall()
+
+            # print out the records using pretty print
+            # note that the NAMES of the columns are not shown, instead just indexes.
+            # for most people this isn't very useful so we'll show you how to return
+            # columns as a dictionary (hash) in the next example.
+            pprint.pprint(records)
+
+    if __name__ == "__main__":
+            main()
+
+You can change localhost to be the ip address of whatever database server that you are trying to pull from. However that database must be listening to a specific user, or it can be any user if you want the database to be open to the public. The postgres.conf has to be edited to allow this to happen. Now you can pull data from the database!
