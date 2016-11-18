@@ -11,3 +11,5 @@
 -As a person who does Live Action Role Play (larping for short,) I want to be able to browse heros and have their powers and strengths easily visible for inspiration when building my greek hero OC.
 
 -As a worldbuilder, I want an easy to reference list of locations in greek mythology along with various stories related to them such that I can practice annotating maps.
+
+-As a high school english teacher I want a compressed set of information about greek mythology that I can easily write test questions on without having to do a lot of reading.
