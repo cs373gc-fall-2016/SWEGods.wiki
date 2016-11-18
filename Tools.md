@@ -276,6 +276,23 @@ We will be using DeviantArt's [oEmbed](https://www.deviantart.com/developers/oem
       "height": 672
     }
 
+
+##Postgres Backend
+
+The search relies on a PostgreSql backend and uses the search function provided by postgres to search for individual words and does a UNION of all the rows to provide a "or" resultset and an intersect of the all the rows in order to provide an "and" resultset.
+
+    SELECT *
+    FROM gods
+    WHERE to_tsvector('english', name || ' ' || romanname || ' ' || power || ' ' || symbol || ' ' || father ||' ' || mother)  @@ to_tsquery('english', 'hera') 
+    UNION 
+    SELECT *
+    FROM gods
+    WHERE to_tsvector('english', name || ' ' || romanname || ' ' || power || ' ' || symbol || ' ' || father ||' ' || mother) @@ to_tsquery('english', 'zeus')
+
+This query returns all rows from the Gods table where either 'hera' or 'zeus' appear, case insensitive and using standard English word boundaries, anywhere in the row.
+
+to_tsvector() takes a string, in this case all the columns of the gods table concatenated into a single string, seperated by spaces. It then splits it into an easily searchable vector of lexemes, using standard english boundaries. to_tsquery() then queries the vector with a single search term. While this this function can take in boolean operators and quoted terms, in order to make the parsing and sanitizing searches easier on the python side, a decision was made to use single terms.
+
 ##RESTful API
 
 An API is essential rules and tools that are used to build software. To document the API, we used apiary.io, which is saved on our Github. The apiary document displays how to grab information from the server and shows you how it would be displayed back if you GET data. We had to scrap all of our data so our API is not very extensive and it only grabs lists of all the models, or a name specific to a model. To access the API, we made it so that the extension greekmythology.me/api/{modelname} would return all the models and greekmythology.me/api/{modelname}/{specificname} to grab a certain object by name.
