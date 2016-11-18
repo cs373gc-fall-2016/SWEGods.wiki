@@ -256,6 +256,10 @@ On top of that we used urllib.request in order to pull data from DeviantArt's AP
 
 The DeviantArt RSS search returns a Media XML file which is parsed using BeautifulSoup and lxml-xml. the JSON is stored as a raw string, however as PostgreSql does allow JSON and JSONb column formats this is subject to change.
 
+##Database Models
+
+Using SQLAlchemy to allow the backend to communicate with the database was relatively easy. All we needed to to was to set up model classes that extended Model, set the `__tablename__` variable to the name of the table, and create fields of type Column with variable names that corresponded to the columns of the table. After configuring Flask to point to the correct database URI, we could easily do queries such as `God.query.all()`.
+
 ##Embedding-Media Services
 
 We will be using DeviantArt's [oEmbed](https://www.deviantart.com/developers/oembed) service to embed pictures from DeviantArt into our website. We used Deviant art's RESTful API to grab the URL's of the images. The data that came out was similar to this.
