@@ -190,6 +190,12 @@ It is rendered like any other React component using React.render()
 
 The columns in the Table are being populated by the elements found inside the products based on the dataField value of the Table column that pairs to the key value pair of a products object.
 
+###Reactable
+
+http://glittershark.github.io/reactable
+
+We have decided to use a different react table that is simpler to use and more customizable.  It can be installed using either bower or npm.  It also has the power to link all the values, filer, and paginate.
+
 
 ##Back-End
 
