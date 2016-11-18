@@ -15,3 +15,5 @@
 -As a high school english teacher I want a compressed set of information about greek mythology that I can easily write test questions on without having to do a lot of reading.
 
 -As someone who is concerned with source credibility, I want verifiable sources on the information provided to me so that I can feel confident the information I browse is correct.
+
+-As a web programmer working on a project dealing with Greek mythology, I would like to easily retrieve data via a RESTful API to use on my website.
