@@ -4,7 +4,7 @@
 
 -As a student of Greek mythology, I want to efficiently search for information about Greek mythology so that I can complete my degree and pursue a career in museum curation.
 
--As a writer, I want an easy to search list of greek myths along with the locations they took place. Having the gods and heroes easy to view is a plus as well!
+-As a writer, I want an easy to search list of Greek myths along with the locations they took place. Having the gods and heroes easy to view is a plus as well!
 
 -As an illustrator, I want a comprehensive list of gods such that I can browse by symbols at my leisure and use their respective images for reference.
 
@@ -13,3 +13,5 @@
 -As a worldbuilder, I want an easy to reference list of locations in greek mythology along with various stories related to them such that I can practice annotating maps.
 
 -As a high school english teacher I want a compressed set of information about greek mythology that I can easily write test questions on without having to do a lot of reading.
+
+-As someone who is concerned with source credibility, I want verifiable sources on the information provided to me so that I can feel confident the information I browse is correct.
