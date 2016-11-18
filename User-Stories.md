@@ -7,3 +7,7 @@
 -As a writer, I want an easy to search list of greek myths along with the locations they took place. Having the gods and heroes easy to view is a plus as well!
 
 -As an illustrator, I want a comprehensive list of gods such that I can browse by symbols at my leisure and use their respective images for reference.
+
+-As a person who does Live Action Role Play (larping for short,) I want to be able to browse heros and have their powers and strengths easily visible for inspiration when building my greek hero OC.
+
+-As a worldbuilder, I want an easy to reference list of locations in greek mythology along with various stories related to them such that I can practice annotating maps.
