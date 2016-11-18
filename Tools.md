@@ -194,7 +194,7 @@ The columns in the Table are being populated by the elements found inside the pr
 
 http://glittershark.github.io/reactable
 
-We have decided to use a different react table that is simpler to use and more customizable.  It can be installed using either bower or npm.  It also has the power to link all the values, filer, and paginate.
+We have decided to use a different react table that is simpler to use and more customizable.  It can be installed using either bower or npm.  It also has the power to link all the values, filter, sort, and paginate.
 
 
 ##Back-End
